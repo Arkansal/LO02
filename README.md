@@ -1,1 +1,1 @@
-## Projet LO02 Jolann LEMOUTON Raphael VERY
+## Project Shotten Totten for LO02 course
