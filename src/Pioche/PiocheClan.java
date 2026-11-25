@@ -7,7 +7,7 @@ public class PiocheClan extends Pioche<CarteClan> {
     private PiocheClan() {
         for(Couleur c : Couleur.values()) {
             for(int i = 1; i <= 9; i++) {
-                this.AjouterCarte(new CarteClan(i, c));
+                this.cartes.add(new CarteClan(i, c));
             }
         }
         this.melanger();

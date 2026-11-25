@@ -6,10 +6,6 @@ import Carte.Carte;
 public abstract class Pioche<T extends Carte> {
     protected ArrayList<T> cartes = new ArrayList<>();
 
-    public void AjouterCarte(T c) {
-        this.cartes.add(c);
-    }
-
     public T piocher() {
         return cartes.isEmpty() ? null : cartes.removeFirst();
     }

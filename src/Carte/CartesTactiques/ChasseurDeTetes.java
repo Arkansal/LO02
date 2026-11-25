@@ -2,9 +2,9 @@ package Carte.CartesTactiques;
 
 import Carte.CarteTactique;
   
-public class ChasseurDeTete extends CarteTactique {
+public class ChasseurDeTetes extends CarteTactique {
 
-    public ChasseurDeTete() {
+    public ChasseurDeTetes() {
         super("Chasseur de tete");
     }
     
