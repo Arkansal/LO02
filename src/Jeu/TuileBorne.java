@@ -10,7 +10,7 @@ public class TuileBorne {
     private ArrayList<Carte> CarteJoueur2;
 
     public TuileBorne(int n) {
-        this.numero =n;
+        this.numero = n;
     }
 
     public boolean AjouterCarte(Joueur j, Carte c) {

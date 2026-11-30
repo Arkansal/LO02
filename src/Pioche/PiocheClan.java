@@ -16,6 +16,7 @@ public class PiocheClan extends Pioche<CarteClan> {
     public static PiocheClan getInstance() {
         if (uniqueInstance == null) {
             uniqueInstance = new PiocheClan();
+            return uniqueInstance;
         }
         return uniqueInstance;
     }
