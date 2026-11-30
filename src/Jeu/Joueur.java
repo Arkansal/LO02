@@ -1,11 +1,10 @@
 package Jeu;
 
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.LinkedHashSet;
 
 import Carte.Carte;
-import Pioche.Pioche;
+import Jeu.Strategies.Humaine;
 
 public class Joueur {
     private static int compteur = 0;
@@ -15,7 +14,11 @@ public class Joueur {
     private Strategie strategie;
     private Jeu partie;
 
-    public void Joueur(Strategie strat) {
+    public Joueur() {
+        this(new Humaine());
+    }
+
+    public Joueur(Strategie strat) {
         this.id = ++compteur;
         this.strategie = strat;
         this.partie = Jeu.getInstance();
@@ -33,6 +36,11 @@ public class Joueur {
         return this.strategie;
     }
 
+
+    public Jeu getPartie() {
+        return this.partie;
+    }
+
     public void jouerTour() {
 
     }
@@ -43,10 +51,14 @@ public class Joueur {
     }
 
     public void piocherClan(int nbr) {
-        this.main.add(this.partie.getPiocheClan().piocher());
+        for(int i = 0; i < nbr; i++) {
+            this.main.add(this.partie.getPiocheClan().piocher());
+        }
     }
 
     public void piocherTactique(int nbr) {
-        this.main.add(this.partie.getPiocheTacitque().piocher());
+        for(int i = 0; i < nbr; i++) {
+            this.main.add(this.partie.getPiocheTacitque().piocher());
+        }
     }
 }

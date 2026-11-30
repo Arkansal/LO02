@@ -7,7 +7,10 @@ public class Coup {
     private TuileBorne tuile;
     private Joueur joueur;
 
-    public void Coup(Carte carte, TuileBorne tuile, Joueur joueur) {
+    public Coup() {
+    }
+
+    public Coup(Carte carte, TuileBorne tuile, Joueur joueur) {
         this.carte = carte;
         this.tuile = tuile;
         this.joueur = joueur;
@@ -18,7 +21,7 @@ public class Coup {
     }
 
     public TuileBorne getBorne() {
-        return this.getBorne();
+        return this.tuile;
     }
 
     public Joueur getJoueur() {

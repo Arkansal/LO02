@@ -1,31 +1,58 @@
 package Jeu;
 
 import java.util.ArrayList;
+import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
+
 import Carte.Carte;
 
 public class TuileBorne {
     private int numero;
     private Joueur controle = null;
-    private ArrayList<Carte> CarteJoueur1;
-    private ArrayList<Carte> CarteJoueur2;
+    private Map<Joueur, List<Carte>> CartesJoueurs = new HashMap<>();
 
     public TuileBorne(int n) {
         this.numero = n;
     }
 
     public boolean AjouterCarte(Joueur j, Carte c) {
-        return true;
+        CartesJoueurs.putIfAbsent(j, new ArrayList<>());
+        List<Carte> cartes = CartesJoueurs.get(j);
+        if (cartes.size() < 3) {
+            cartes.add(c);
+            return true;
+        }
+        return false;
+    }
+
+    public boolean ajouterCarte(Joueur j, Carte c) {
+        return AjouterCarte(j, c);
     }
 
     public boolean estRevendicable(Joueur j) {
-        return true;
+        return this.controle == null;
     }
 
+    public int getNumero() {
+        return this.numero;
+    }
+
+    public Joueur getControle() {
+        return this.controle;
+    }
+
+    public List<Carte> getCartes(Joueur j) {
+        return CartesJoueurs.getOrDefault(j, new ArrayList<>());
+    }
+    
     public Joueur comparerCombinaison() {
         return new Joueur();
     }
 
     public void revendiquer(Joueur j) {
-            
+        if (this.controle == null) {
+            this.controle = j;
+        }
     }
 }
