@@ -17,12 +17,14 @@ public class Jeu {
     private PiocheClan piocheClan;
     private PiocheTactique piocheTactique;
     private Scanner scanner = new Scanner(System.in);
+    private Joueur joueurActuel;
 
     private Jeu() {
         instance = this;
         for(int i = 0; i < 2; i++) {
             this.joueurs.add(new Joueur(new Humaine()));
         }
+        this.joueurActuel = this.joueurs.getFirst();
         for(int i = 0; i < 9; i++) {
             this.bornes.add(new TuileBorne(i));
         }
@@ -46,7 +48,8 @@ public class Jeu {
         for(Joueur j : this.joueurs) {
             j.piocherClan(6);
         }
-        this.joueurSuivant(this.joueurs.getFirst());
+        // TODO : Demander e choix de stratégie du deuxième joueur
+        this.joueurActuel.jouerTour();
     }
 
     public void pause() {}
@@ -56,13 +59,11 @@ public class Jeu {
     public boolean verifierVictoire(Joueur j) { return false; }
 
     public void joueurSuivant(Joueur j) {
-        veuxRevendiquer(j);
-        j.getStrategie().choisirCoup(j.getMain(), bornes);
-        j.piocherClan(1);
+        j.jouerTour();
     }
 
     public void afficherPartie() {
-        //TODO : Afficher l'état de la partie avec le sytem
+        //TODO : Afficher l'état de la partie avec le syteme
     }
 
     public void veuxRevendiquer(Joueur j) {
@@ -138,5 +139,22 @@ public class Jeu {
 
     public PiocheTactique getPiocheTacitque() {
         return this.piocheTactique;
+    }
+
+    public void setJoueurActuel(Joueur j) {
+        this.joueurActuel = j;
+    }
+
+    public Joueur getJoueurActuel() {
+        return this.joueurActuel;
+    }
+
+    public Joueur getJoueurSuivant(Joueur j) {
+        int index = this.joueurs.indexOf(j);
+        return this.joueurs.get((index + 1) % this.joueurs.size());
+    }   
+
+    public LinkedHashSet<TuileBorne> getBornes() {
+        return this.bornes;
     }
 }

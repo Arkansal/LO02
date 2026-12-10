@@ -6,7 +6,7 @@ public class CarteClan extends Carte {
 
     public CarteClan(int i, Couleur c) {
         this.numero = i;
-        this.couleur =c;
+        this.couleur = c;
     }
 
     public int getNum() {

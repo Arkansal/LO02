@@ -53,6 +53,6 @@ public class TuileBorne {
     public void revendiquer(Joueur j) {
         if (this.controle == null) {
             this.controle = j;
-        }
+        } //TODO : Changer le code de la méthode avec les calculs de points (maybe type de retour de type Joueur/Boolean)
     }
 }

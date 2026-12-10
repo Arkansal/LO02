@@ -11,6 +11,7 @@ import Jeu.TuileBorne;
 public class Offensive implements Strategie{
 
     public Coup choisirCoup(ArrayList<Carte> main, LinkedHashSet<TuileBorne> bornes) {
+        System.out.println("Offensif");
         return new Coup();
     }
 

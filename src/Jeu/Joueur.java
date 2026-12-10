@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.LinkedHashSet;
 
 import Carte.Carte;
+import Carte.CarteClan;
+import Carte.CarteTactique;
 import Jeu.Strategies.Humaine;
 
 public class Joueur {
@@ -42,11 +44,18 @@ public class Joueur {
     }
 
     public void jouerTour() {
-
+        boolean humaine = (this.strategie instanceof Humaine) ? true : false;
+        if (humaine) {
+            Jeu.getInstance().veuxRevendiquer(this);
+        }
+        Coup coup = this.strategie.choisirCoup(this.main, Jeu.getInstance().getBornes());
+        poseCarte(coup);
+        if (humaine) {
+            Jeu.getInstance().veuxRevendiquer(this);
+        }
     }
 
-    public void poseCarte() {
-        Coup coup = this.strategie.choisirCoup(this.main, this.bornes);
+    public void poseCarte(Coup coup) {
         coup.getBorne().AjouterCarte(coup.getJoueur(), coup.getCarte());
     }
 
