@@ -17,7 +17,7 @@ public class TuileBorne {
     }
 
     public boolean AjouterCarte(Joueur j, Carte c) {
-        CartesJoueurs.putIfAbsent(j, new ArrayList<>());
+        CartesJoueurs.putIfAbsent(j, new ArrayList<Carte>());
         List<Carte> cartes = CartesJoueurs.get(j);
         if (cartes.size() < 3) {
             cartes.add(c);
@@ -31,7 +31,12 @@ public class TuileBorne {
     }
 
     public boolean estRevendicable(Joueur j) {
-        return this.controle == null;
+        if(this.controle == null && this.CartesJoueurs.get(j).size() == 3) {
+            return true;
+        }
+        else {
+            return false;
+        }
     }
 
     public int getNumero() {

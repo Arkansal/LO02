@@ -6,7 +6,9 @@ import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Scanner;
 
+import Jeu.Strategies.Defensive;
 import Jeu.Strategies.Humaine;
+import Jeu.Strategies.Offensive;
 import Pioche.PiocheClan;
 import Pioche.PiocheTactique;
 
@@ -21,9 +23,7 @@ public class Jeu {
 
     private Jeu() {
         instance = this;
-        for(int i = 0; i < 2; i++) {
-            this.joueurs.add(new Joueur(new Humaine()));
-        }
+        setUpJoueurs();
         this.joueurActuel = this.joueurs.getFirst();
         for(int i = 0; i < 9; i++) {
             this.bornes.add(new TuileBorne(i));
@@ -48,7 +48,7 @@ public class Jeu {
         for(Joueur j : this.joueurs) {
             j.piocherClan(6);
         }
-        // TODO : Demander e choix de stratégie du deuxième joueur
+        System.out.println("============= Bienvenu dans votre Partie de Shotten totten =============");
         this.joueurActuel.jouerTour();
     }
 
@@ -129,6 +129,37 @@ public class Jeu {
         }
     }
 
+    public void setUpJoueurs() {
+        for(int i = 1; i <= 2; i++) {
+            System.out.println("Choisissez le type du Joueur " + i);
+            System.out.println("1 : Humain");
+            System.out.println("2 : Bot offensif");
+            System.out.println("3 : Bot defensif");
+            addJoueur();
+        }
+    }
+
+    public void addJoueur() {
+        if(scanner.hasNextInt()) {
+            int choix = scanner.nextInt();
+            scanner.nextLine();
+                switch(choix) {
+                    case 1 :
+                        this.joueurs.add(new Joueur(new Humaine()));
+                        break;
+                    case 2 :
+                        this.joueurs.add(new Joueur(new Offensive()));
+                        break;
+                    case 3 :
+                        this.joueurs.add(new Joueur(new Defensive()));
+                        break;
+                    default :
+                        System.out.println("Choix invalide, veuillez réessayer");
+                        break;
+                }
+            }
+        }
+
     public PiocheClan getPiocheClan() {
         return this.piocheClan;
     }
@@ -156,5 +187,14 @@ public class Jeu {
 
     public LinkedHashSet<TuileBorne> getBornes() {
         return this.bornes;
+    }
+
+    public boolean aBorneRevendiquable(Joueur j) {
+        for(TuileBorne b : this.bornes) {
+            if(b.estRevendicable(j)) {
+                return true;
+            }
+        }
+        return false;
     }
 }
