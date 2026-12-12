@@ -28,9 +28,15 @@ public class Jeu implements Serializable {
     private Joueur joueurActuel;
     private static final long serialVersionUID = 1L;
     private boolean partieDemarree = false;
+    private boolean modeTactique = false;
 
     private Jeu() {
         instance = this;
+        System.out.println("Choisissez le mode de jeu :");
+        System.out.println("1 : Classique");
+        System.out.println("2 : Tactique");
+        int mode = scanner.nextInt();
+        this.modeTactique = (mode == 2);
         setUpJoueurs();
         this.joueurActuel = this.joueurs.getFirst();
         for(int i = 0; i < 9; i++) {
@@ -50,12 +56,17 @@ public class Jeu implements Serializable {
         }
     }
 
+    public boolean isModeTactique() {
+        return this.modeTactique;
+    }
+
     public void lancer() {
         if (!this.partieDemarree) {
             this.piocheClan.melanger();
             this.piocheTactique.melanger();
+            int nbCartes = this.modeTactique ? 7 : 6;
             for (Joueur j : this.joueurs) {
-                j.piocherClan(6);
+                j.piocherClan(nbCartes);
             }
             this.partieDemarree = true;
             System.out.println("============= Bienvenu dans votre Partie de Shotten totten =============");
