@@ -154,23 +154,26 @@ public class Jeu {
         System.out.println("0 : Aucune");
         int inc = 1;
         Map<Integer, TuileBorne> tuiles = new HashMap<Integer, TuileBorne>();
-        for(TuileBorne t : bornes) {
-            tuiles.put(inc, t);
-            System.out.println(inc + " : Borne " + t.getNumero());
-            inc++;
+        for (TuileBorne t : bornes) {
+            if (t.estRevendicable(j)) {
+                tuiles.put(inc, t);
+                System.out.println(inc + " : " + t);
+                inc++;
+            }
         }
 
-        if(scanner.hasNextInt()) {
+        if (scanner.hasNextInt()) {
             int choix = scanner.nextInt();
             scanner.nextLine();
             if (choix == 0) {
+                return;
             } else if (tuiles.containsKey(choix)) {
                 TuileBorne tuile = tuiles.get(choix);
-                if (tuile.estRevendicable(j)) {
-                    tuile.revendiquer(j);
+                tuile.revendiquer(j);
+                if (tuile.getControle() == j) {
                     System.out.println("Borne " + tuile.getNumero() + " revendiquée !");
                 } else {
-                    System.out.println("Cette borne ne peut pas être revendiquée !");
+                    System.out.println("Revendication échouée : combinaison insuffisante.");
                 }
             } else {
                 System.out.println("Veuillez rentrer un nombre valide");
