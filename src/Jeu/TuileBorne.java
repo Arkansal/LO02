@@ -34,7 +34,7 @@ public class TuileBorne {
     }
 
     public boolean estRevendicable(Joueur j) {
-        if(this.controle == null && this.CartesJoueurs.get(j).size() == 3) {
+        if(this.controle == null && getCartes(j).size() == 3) {
             return true;
         }
         else {

@@ -48,30 +48,57 @@ public class Joueur {
     }
 
     public void jouerTour() {
-        boolean humaine = (this.strategie instanceof Humaine) ? true : false;
-        if (humaine  && Jeu.getInstance().aBorneRevendiquable(this)) {
-            Jeu.getInstance().veuxRevendiquer(this);
-        }
-        Coup coup = this.strategie.choisirCoup(this.main, Jeu.getInstance().getBornes());
-        poseCarte(coup);
+        boolean humaine = this.strategie instanceof Humaine;
         if (humaine && Jeu.getInstance().aBorneRevendiquable(this)) {
             Jeu.getInstance().veuxRevendiquer(this);
+        } else if (!humaine) {
+            revendiquerAuto();
+        }
+
+        if (!this.main.isEmpty()) {
+            Coup coup = this.strategie.choisirCoup(this.main, Jeu.getInstance().getBornes());
+            poseCarte(coup);
+        }
+
+        if (humaine && Jeu.getInstance().aBorneRevendiquable(this)) {
+            Jeu.getInstance().veuxRevendiquer(this);
+        } else if (!humaine) {
+            revendiquerAuto();
+        }
+
+        piocherClan(1);
+    }
+
+    private void revendiquerAuto() {
+        for (TuileBorne b : Jeu.getInstance().getBornes()) {
+            if (b.estRevendicable(this)) {
+                b.revendiquer(this);
+            }
         }
     }
 
     public void poseCarte(Coup coup) {
-        coup.getBorne().AjouterCarte(coup.getJoueur(), coup.getCarte());
+        if (coup != null && coup.getBorne() != null && coup.getCarte() != null) {
+            coup.getBorne().AjouterCarte(coup.getJoueur(), coup.getCarte());
+            this.main.remove(coup.getCarte());
+        }
     }
 
     public void piocherClan(int nbr) {
-        for(int i = 0; i < nbr; i++) {
-            this.main.add(this.partie.getPiocheClan().piocher());
+        for (int i = 0; i < nbr; i++) {
+            Carte c = this.partie.getPiocheClan().piocher();
+            if (c != null) {
+                this.main.add(c);
+            }
         }
     }
 
     public void piocherTactique(int nbr) {
-        for(int i = 0; i < nbr; i++) {
-            this.main.add(this.partie.getPiocheTacitque().piocher());
+        for (int i = 0; i < nbr; i++) {
+            Carte c = this.partie.getPiocheTacitque().piocher();
+            if (c != null) {
+                this.main.add(c);
+            }
         }
     }
 
