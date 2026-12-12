@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Scanner;
+import java.util.TreeSet;
 
 import Jeu.Strategies.Defensive;
 import Jeu.Strategies.Humaine;
@@ -25,7 +26,7 @@ public class Jeu {
         instance = this;
         setUpJoueurs();
         this.joueurActuel = this.joueurs.getFirst();
-        for(int i = 0; i < 9; i++) {
+        for (int i = 0; i < 9; i++) {
             this.bornes.add(new TuileBorne(i));
         }
         this.piocheClan = PiocheClan.getInstance();
@@ -33,11 +34,10 @@ public class Jeu {
     }
 
     public static Jeu getInstance() {
-        if(instance == null) {
+        if (instance == null) {
             instance = new Jeu();
             return instance;
-        }
-        else {
+        } else {
             return instance;
         }
     }
@@ -45,25 +45,43 @@ public class Jeu {
     public void lancer() {
         this.piocheClan.melanger();
         this.piocheTactique.melanger();
-        for(Joueur j : this.joueurs) {
+        for (Joueur j : this.joueurs) {
             j.piocherClan(6);
         }
         System.out.println("============= Bienvenu dans votre Partie de Shotten totten =============");
         this.joueurActuel.jouerTour();
     }
 
-    public void pause() {}
+    public void pause() {
+    }
 
-    public void stop() {}
+    public void stop() {
+    }
 
-    public boolean verifierVictoire(Joueur j) { return false; }
+    public boolean verifierVictoire(Joueur j) {
+        LinkedHashSet<TuileBorne> bornes = j.getBornes();
+        if (bornes.size() >= 5) {
+            return true;
+        }
+        TreeSet<Integer> numeros = new TreeSet<>();
+        for (TuileBorne b : bornes) {
+            numeros.add(b.getNumero());
+        }
+        for (int n : numeros) {
+            if (numeros.contains(n + 1) && numeros.contains(n + 2)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
 
     public void joueurSuivant(Joueur j) {
         j.jouerTour();
     }
 
     public void afficherPartie() {
-        //TODO : Afficher l'état de la partie avec le syteme
+        // TODO : Afficher l'état de la partie avec le syteme
     }
 
     public void veuxRevendiquer(Joueur j) {
@@ -71,15 +89,15 @@ public class Jeu {
         System.out.println("1 : Oui");
         System.out.println("2 : Non");
 
-        if(scanner.hasNextInt()) {
+        if (scanner.hasNextInt()) {
             int choix = scanner.nextInt();
             scanner.nextLine();
 
-            switch(choix) {
-                case 1 :
-                     revendiquerTuile(j);
-                     break;
-                case 2 : 
+            switch (choix) {
+                case 1:
+                    revendiquerTuile(j);
+                    break;
+                case 2:
                     System.out.println("Ne revendique pas");
                     break;
                 default:
@@ -87,8 +105,7 @@ public class Jeu {
                     veuxRevendiquer(j);
                     break;
             }
-        }
-        else {
+        } else {
             System.out.println("Erreur, veuillez rentrer un nombre");
             scanner.nextLine();
             veuxRevendiquer(j);
@@ -100,20 +117,20 @@ public class Jeu {
         System.out.println("0 : Aucune");
         int inc = 1;
         Map<Integer, TuileBorne> tuiles = new HashMap<Integer, TuileBorne>();
-        for(TuileBorne t : bornes) {
+        for (TuileBorne t : bornes) {
             tuiles.put(inc, t);
             System.out.println(inc + " : Borne " + t.getNumero());
             inc++;
         }
 
-        if(scanner.hasNextInt()) {
+        if (scanner.hasNextInt()) {
             int choix = scanner.nextInt();
             scanner.nextLine();
             if (choix == 0) {
             } else if (tuiles.containsKey(choix)) {
                 TuileBorne tuile = tuiles.get(choix);
                 if (tuile.estRevendicable(j)) {
-                    tuile.revendiquer(j);
+                    tuile.revendiquer();
                     System.out.println("Borne " + tuile.getNumero() + " revendiquée !");
                 } else {
                     System.out.println("Cette borne ne peut pas être revendiquée !");
@@ -130,7 +147,7 @@ public class Jeu {
     }
 
     public void setUpJoueurs() {
-        for(int i = 1; i <= 2; i++) {
+        for (int i = 1; i <= 2; i++) {
             System.out.println("Choisissez le type du Joueur " + i);
             System.out.println("1 : Humain");
             System.out.println("2 : Bot offensif");
@@ -140,25 +157,25 @@ public class Jeu {
     }
 
     public void addJoueur() {
-        if(scanner.hasNextInt()) {
+        if (scanner.hasNextInt()) {
             int choix = scanner.nextInt();
             scanner.nextLine();
-                switch(choix) {
-                    case 1 :
-                        this.joueurs.add(new Joueur(new Humaine()));
-                        break;
-                    case 2 :
-                        this.joueurs.add(new Joueur(new Offensive()));
-                        break;
-                    case 3 :
-                        this.joueurs.add(new Joueur(new Defensive()));
-                        break;
-                    default :
-                        System.out.println("Choix invalide, veuillez réessayer");
-                        break;
-                }
+            switch (choix) {
+                case 1:
+                    this.joueurs.add(new Joueur(new Humaine()));
+                    break;
+                case 2:
+                    this.joueurs.add(new Joueur(new Offensive()));
+                    break;
+                case 3:
+                    this.joueurs.add(new Joueur(new Defensive()));
+                    break;
+                default:
+                    System.out.println("Choix invalide, veuillez réessayer");
+                    break;
             }
         }
+    }
 
     public PiocheClan getPiocheClan() {
         return this.piocheClan;
@@ -183,7 +200,7 @@ public class Jeu {
     public Joueur getJoueurSuivant(Joueur j) {
         int index = this.joueurs.indexOf(j);
         return this.joueurs.get((index + 1) % this.joueurs.size());
-    }   
+    }
 
     public LinkedHashSet<TuileBorne> getBornes() {
         return this.bornes;
@@ -194,8 +211,8 @@ public class Jeu {
     }
 
     public boolean aBorneRevendiquable(Joueur j) {
-        for(TuileBorne b : this.bornes) {
-            if(b.estRevendicable(j)) {
+        for (TuileBorne b : this.bornes) {
+            if (b.estRevendicable(j)) {
                 return true;
             }
         }

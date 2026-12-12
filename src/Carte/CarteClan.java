@@ -24,4 +24,14 @@ public class CarteClan extends Carte {
     public void setCouleur(Couleur c) {
         this.couleur = c;
     }
+
+    @Override
+    public boolean peutAvoirValeur(int v) {
+        return this.numero == v;
+    }
+
+    @Override
+    public boolean peutAvoirCouleur(Couleur c) {
+        return this.couleur == c;
+    }
 }

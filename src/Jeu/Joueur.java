@@ -4,8 +4,6 @@ import java.util.ArrayList;
 import java.util.LinkedHashSet;
 
 import Carte.Carte;
-import Carte.CarteClan;
-import Carte.CarteTactique;
 import Jeu.Strategies.Humaine;
 
 public class Joueur {
@@ -41,6 +39,10 @@ public class Joueur {
 
     public Jeu getPartie() {
         return this.partie;
+    }
+
+    public LinkedHashSet<TuileBorne> getBornes() {
+        return this.bornes;
     }
 
     public void jouerTour() {
