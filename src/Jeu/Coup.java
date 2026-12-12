@@ -27,4 +27,9 @@ public class Coup {
     public Joueur getJoueur() {
         return this.joueur;
     }
+
+    @Override
+    public String toString() {
+        return "Coup : " + this.joueur.getId() + " joue " + this.carte + " sur la borne " + this.tuile.getNumero();
+    }
 }
