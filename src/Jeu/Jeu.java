@@ -27,6 +27,7 @@ public class Jeu implements Serializable {
     private transient Scanner scanner = new Scanner(System.in);
     private Joueur joueurActuel;
     private static final long serialVersionUID = 1L;
+    private boolean partieDemarree = false;
 
     private Jeu() {
         instance = this;
@@ -50,12 +51,15 @@ public class Jeu implements Serializable {
     }
 
     public void lancer() {
-        this.piocheClan.melanger();
-        this.piocheTactique.melanger();
-        for (Joueur j : this.joueurs) {
-            j.piocherClan(6);
+        if (!this.partieDemarree) {
+            this.piocheClan.melanger();
+            this.piocheTactique.melanger();
+            for (Joueur j : this.joueurs) {
+                j.piocherClan(6);
+            }
+            this.partieDemarree = true;
+            System.out.println("============= Bienvenu dans votre Partie de Shotten totten =============");
         }
-        System.out.println("============= Bienvenu dans votre Partie de Shotten totten =============");
 
         while (true) {
             if (!peutJouer(this.joueurActuel)) {
@@ -78,6 +82,11 @@ public class Jeu implements Serializable {
             }
 
             this.joueurActuel = getJoueurSuivant(this.joueurActuel);
+            try {
+                this.sauvegarder("sauvegarde.ser");
+            } catch (Exception e) {
+                System.out.println("Erreur lors de la sauvegarde automatique.");
+            }
         }
     }
 
