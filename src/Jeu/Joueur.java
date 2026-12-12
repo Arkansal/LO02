@@ -67,7 +67,32 @@ public class Joueur implements Serializable {
             revendiquerAuto();
         }
 
-        piocherClan(1);
+        if (this.partie.isModeTactique()) {
+            boolean clanVide = this.partie.getPiocheClan().estVide();
+            boolean tactiqueVide = this.partie.getPiocheTacitque().estVide();
+            if (!clanVide && !tactiqueVide) {
+                if (humaine) {
+                    java.util.Scanner sc = new java.util.Scanner(System.in);
+                    System.out.println("Dans quelle pioche voulez-vous piocher ?");
+                    System.out.println("1 : Clan");
+                    System.out.println("2 : Tactique");
+                    int choix = sc.nextInt();
+                    if (choix == 2) {
+                        piocherTactique(1);
+                    } else {
+                        piocherClan(1);
+                    }
+                } else {
+                    piocherClan(1);
+                }
+            } else if (!clanVide) {
+                piocherClan(1);
+            } else if (!tactiqueVide) {
+                piocherTactique(1);
+            }
+        } else {
+            piocherClan(1);
+        }
     }
 
     private void revendiquerAuto() {
