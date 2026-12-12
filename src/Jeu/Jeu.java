@@ -8,6 +8,9 @@ import java.util.Scanner;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.Serializable;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.ObjectOutputStream;
 
 import Jeu.Strategies.Defensive;
 import Jeu.Strategies.Humaine;
@@ -21,8 +24,9 @@ public class Jeu implements Serializable {
     private ArrayList<Joueur> joueurs = new ArrayList<Joueur>();
     private PiocheClan piocheClan;
     private PiocheTactique piocheTactique;
-    private Scanner scanner = new Scanner(System.in);
+    private transient Scanner scanner = new Scanner(System.in);
     private Joueur joueurActuel;
+    private static final long serialVersionUID = 1L;
 
     private Jeu() {
         instance = this;
@@ -261,5 +265,19 @@ public class Jeu implements Serializable {
     private void readObject(ObjectInputStream in) throws IOException, ClassNotFoundException {
         in.defaultReadObject();
         this.scanner = new Scanner(System.in);
+    }
+
+    public void sauvegarder(String chemin) throws IOException {
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(chemin))) {
+            oos.writeObject(this);
+        }
+    }
+
+    public static Jeu charger(String chemin) throws IOException, ClassNotFoundException {
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(chemin))) {
+            Jeu jeuCharge = (Jeu) ois.readObject();
+            instance = jeuCharge;
+            return jeuCharge;
+        }
     }
 }
