@@ -7,9 +7,6 @@ public class Coup {
     private TuileBorne tuile;
     private Joueur joueur;
 
-    public Coup() {
-    }
-
     public Coup(Carte carte, TuileBorne tuile, Joueur joueur) {
         this.carte = carte;
         this.tuile = tuile;

@@ -31,7 +31,7 @@ public class TuileBorne {
     }
 
     public boolean estRevendicable(Joueur j) {
-        if(this.controle == null && this.CartesJoueurs.get(j).size() == 3) {
+        if(this.controle == null && this.CartesJoueurs.get(j) != null && this.CartesJoueurs.get(j).size() == 3) {
             return true;
         }
         else {
@@ -59,5 +59,14 @@ public class TuileBorne {
         if (this.controle == null) {
             this.controle = j;
         } //TODO : Changer le code de la méthode avec les calculs de points (maybe type de retour de type Joueur/Boolean)
+    }
+
+    public boolean estPleine(Joueur j) {
+        if(this.CartesJoueurs.get(j) != null && this.CartesJoueurs.get(j).size() == 3) {
+            return true;
+        }
+        else {
+            return false;
+        }
     }
 }

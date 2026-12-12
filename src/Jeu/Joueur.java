@@ -46,13 +46,16 @@ public class Joueur {
     public void jouerTour() {
         boolean humaine = (this.strategie instanceof Humaine) ? true : false;
         if (humaine  && Jeu.getInstance().aBorneRevendiquable(this)) {
+            System.out.println("test2");
             Jeu.getInstance().veuxRevendiquer(this);
         }
-        Coup coup = this.strategie.choisirCoup(this.main, Jeu.getInstance().getBornes());
+        Coup coup = this.strategie.choisirCoup(this.main, Jeu.getInstance().getBornes(), this);
         poseCarte(coup);
         if (humaine && Jeu.getInstance().aBorneRevendiquable(this)) {
             Jeu.getInstance().veuxRevendiquer(this);
         }
+        Jeu.getInstance().verifierVictoire(this);
+        Jeu.getInstance().joueurSuivant(Jeu.getInstance().getJoueurSuivant(this));
     }
 
     public void poseCarte(Coup coup) {

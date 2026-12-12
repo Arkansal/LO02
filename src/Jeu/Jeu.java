@@ -189,6 +189,10 @@ public class Jeu {
         return this.bornes;
     }
 
+    public Scanner getScanner() {
+        return this.scanner;
+    }
+
     public boolean aBorneRevendiquable(Joueur j) {
         for(TuileBorne b : this.bornes) {
             if(b.estRevendicable(j)) {
