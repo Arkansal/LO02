@@ -24,4 +24,9 @@ public class CarteClan extends Carte {
     public void setCouleur(Couleur c) {
         this.couleur = c;
     }
+
+    @Override
+    public String toString() {
+        return this.couleur + " " + this.numero;
+    }
 }
