@@ -16,6 +16,7 @@ public class Joueur implements Serializable {
     private LinkedHashSet<TuileBorne> bornes = new LinkedHashSet<TuileBorne>();
     private Strategie strategie;
     private Jeu partie;
+    private int nbTactiquesJouees = 0;
 
     public Joueur() {
         this(new Humaine());
@@ -46,6 +47,10 @@ public class Joueur implements Serializable {
 
     public Jeu getPartie() {
         return this.partie;
+    }
+
+    public int getNbTactiquesJouees() {
+        return this.nbTactiquesJouees;
     }
 
     public void jouerTour() {
@@ -106,8 +111,16 @@ public class Joueur implements Serializable {
     public void poseCarte(Coup coup) {
         if (coup != null && coup.getBorne() != null && coup.getCarte() != null) {
             coup.getBorne().AjouterCarte(coup.getJoueur(), coup.getCarte());
+            if (coup.getCarte() instanceof CarteTactique) {
+                this.nbTactiquesJouees++;
+            }
             this.main.remove(coup.getCarte());
         }
+    }
+
+    public boolean peutJouerTactique() {
+        Joueur adversaire = this.partie.getJoueurSuivant(this);
+        return this.nbTactiquesJouees <= adversaire.getNbTactiquesJouees();
     }
 
     public void piocherClan(int nbr) {
