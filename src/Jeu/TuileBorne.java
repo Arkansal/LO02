@@ -13,6 +13,7 @@ import Carte.Carte;
 public class TuileBorne {
     private int numero;
     private Joueur controle = null;
+    private Joueur premierComplet = null;
     private Map<Joueur, List<Carte>> CartesJoueurs = new HashMap<>();
 
     public TuileBorne(int n) {
@@ -24,6 +25,9 @@ public class TuileBorne {
         List<Carte> cartes = CartesJoueurs.get(j);
         if (cartes.size() < 3) {
             cartes.add(c);
+            if (cartes.size() == 3 && this.premierComplet == null) {
+                this.premierComplet = j;
+            }
             return true;
         }
         return false;
@@ -117,7 +121,10 @@ public class TuileBorne {
             }
         }
 
-        return egalite ? null : gagnant;
+        if (egalite) {
+            return this.premierComplet;
+        }
+        return gagnant;
     }
 
     public boolean revendiquer(Joueur j) {
