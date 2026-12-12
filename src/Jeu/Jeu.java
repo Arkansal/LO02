@@ -5,6 +5,9 @@ import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Scanner;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.Serializable;
 
 import Jeu.Strategies.Defensive;
 import Jeu.Strategies.Humaine;
@@ -12,7 +15,7 @@ import Jeu.Strategies.Offensive;
 import Pioche.PiocheClan;
 import Pioche.PiocheTactique;
 
-public class Jeu {
+public class Jeu implements Serializable {
     private static Jeu instance;
     private LinkedHashSet<TuileBorne> bornes = new LinkedHashSet<TuileBorne>();
     private ArrayList<Joueur> joueurs = new ArrayList<Joueur>();
@@ -253,5 +256,10 @@ public class Jeu {
             }
         }
         return false;
+    }
+
+    private void readObject(ObjectInputStream in) throws IOException, ClassNotFoundException {
+        in.defaultReadObject();
+        this.scanner = new Scanner(System.in);
     }
 }

@@ -2,13 +2,14 @@ package Jeu;
 
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
+import java.io.Serializable;
 
 import Carte.Carte;
 import Carte.CarteClan;
 import Carte.CarteTactique;
 import Jeu.Strategies.Humaine;
 
-public class Joueur {
+public class Joueur implements Serializable {
     private static int compteur = 0;
     private int id;
     private ArrayList<Carte> main = new ArrayList<Carte>();

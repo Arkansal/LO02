@@ -2,7 +2,9 @@ package Jeu;
 
 import Carte.Carte;
 
-public class Coup {
+import java.io.Serializable;
+
+public class Coup implements Serializable{
     private Carte carte;
     private TuileBorne tuile;
     private Joueur joueur;

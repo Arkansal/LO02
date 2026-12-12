@@ -4,13 +4,14 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.HashMap;
 import java.util.Map;
+import java.io.Serializable;
 
 import java.util.Collections;
 import Carte.CarteClan;
 
 import Carte.Carte;
 
-public class TuileBorne {
+public class TuileBorne implements Serializable {
     private int numero;
     private Joueur controle = null;
     private Joueur premierComplet = null;

@@ -4,6 +4,9 @@ import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Scanner;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+
 
 import Carte.Carte;
 import Jeu.Coup;
@@ -13,7 +16,7 @@ import Jeu.Strategie;
 import Jeu.TuileBorne;
 
 public class Humaine implements Strategie {
-    private Scanner scanner = new Scanner(System.in);
+    private transient Scanner scanner = new Scanner(System.in);
 
     public Coup choisirCoup(ArrayList<Carte> main, LinkedHashSet<TuileBorne> bornes) {
         Joueur joueur = Jeu.getInstance().getJoueurActuel();
@@ -64,5 +67,10 @@ public class Humaine implements Strategie {
         TuileBorne borneChoisie = bornesDisponibles.get(choixBorne - 1);
 
         return new Coup(carteChoisie, borneChoisie, joueur);
+    }
+
+    private void readObject(ObjectInputStream in) throws IOException, ClassNotFoundException {
+        in.defaultReadObject();
+        this.scanner = new Scanner(System.in);
     }
 }

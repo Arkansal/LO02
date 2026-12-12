@@ -1,9 +1,10 @@
 package Pioche;
 import java.util.*;
+import java.io.Serializable;
 
 import Carte.Carte;
 
-public abstract class Pioche<T extends Carte> {
+public abstract class Pioche<T extends Carte> implements Serializable {
     protected ArrayList<T> cartes = new ArrayList<>();
 
     public T piocher() {
