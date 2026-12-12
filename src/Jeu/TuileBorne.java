@@ -10,6 +10,8 @@ import java.util.Collections;
 import Carte.CarteClan;
 
 import Carte.Carte;
+import Carte.Couleur;
+import Carte.CartesTactiques.CarteElite;
 
 public class TuileBorne implements Serializable {
     private int numero;
@@ -65,21 +67,34 @@ public class TuileBorne implements Serializable {
         }
         List<Integer> valeurs = new ArrayList<>();
         boolean memeCouleur = true;
-        CarteClan premiere = null;
+        Couleur premiereCouleur = null;
         int somme = 0;
 
         for (Carte c : cartes) {
-            if (!(c instanceof CarteClan)) {
+            int val;
+            Couleur col;
+            if (c instanceof CarteClan) {
+                CarteClan clan = (CarteClan) c;
+                val = clan.getNum();
+                col = clan.getCouleur();
+            } else if (c instanceof CarteElite) {
+                CarteElite elite = (CarteElite) c;
+                if (elite.getCouleur() == null || elite.getNum() <= 0) {
+                    return 0;
+                }
+                val = elite.getNum();
+                col = elite.getCouleur();
+            } else {
                 return 0;
             }
-            CarteClan clan = (CarteClan) c;
-            if (premiere == null) {
-                premiere = clan;
-            } else if (clan.getCouleur() != premiere.getCouleur()) {
+
+            if (premiereCouleur == null) {
+                premiereCouleur = col;
+            } else if (col != premiereCouleur) {
                 memeCouleur = false;
             }
-            valeurs.add(clan.getNum());
-            somme += clan.getNum();
+            valeurs.add(val);
+            somme += val;
         }
 
         Collections.sort(valeurs);

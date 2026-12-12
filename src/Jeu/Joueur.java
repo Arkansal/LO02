@@ -114,10 +114,11 @@ public class Joueur implements Serializable {
 
     public void poseCarte(Coup coup) {
         if (coup != null && coup.getBorne() != null && coup.getCarte() != null) {
-            coup.getBorne().AjouterCarte(coup.getJoueur(), coup.getCarte());
             if (coup.getCarte() instanceof CarteTactique) {
+                ((CarteTactique) coup.getCarte()).appliquerEffet();
                 this.nbTactiquesJouees++;
             }
+            coup.getBorne().AjouterCarte(coup.getJoueur(), coup.getCarte());
             this.main.remove(coup.getCarte());
         }
     }

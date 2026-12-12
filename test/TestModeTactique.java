@@ -23,6 +23,7 @@ public class TestModeTactique {
         testerLimiteTactique(jeu);
         testerBlocageJouerTour(jeu);
         testerCartesElite();
+        testerEvaluationCarteElite(jeu);
     }
 
     private static void testerInitialisationTactique(Jeu jeu) {
@@ -101,5 +102,24 @@ public class TestModeTactique {
         PorteBouclier pb = new PorteBouclier();
         pb.appliquerEffet();
         System.out.println("PorteBouclier effet OK : " + (pb.getNum() == 3 && pb.getCouleur() == attendue));
+    }
+    private static void testerEvaluationCarteElite(Jeu jeu) {
+        Joueur j1 = jeu.getJoueurActuel();
+        Joueur j2 = jeu.getJoueurSuivant(j1);
+        TuileBorne borne = new TuileBorne(99);
+
+        Joker joker = new Joker();
+        joker.setCouleur(Couleur.ROUGE);
+        joker.setNum(9);
+
+        borne.AjouterCarte(j1, new CarteClan(7, Couleur.ROUGE));
+        borne.AjouterCarte(j1, new CarteClan(8, Couleur.ROUGE));
+        borne.AjouterCarte(j1, joker);
+
+        borne.AjouterCarte(j2, new CarteClan(9, Couleur.BLEU));
+        borne.AjouterCarte(j2, new CarteClan(9, Couleur.VERT));
+        borne.AjouterCarte(j2, new CarteClan(9, Couleur.JAUNE));
+
+        System.out.println("Suite-Couleur avec Joker bat Brelan : " + (borne.comparerCombinaison() == j1));
     }
 }
