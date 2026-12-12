@@ -50,7 +50,7 @@ public class TuileBorne {
     public List<Carte> getCartes(Joueur j) {
         return CartesJoueurs.getOrDefault(j, new ArrayList<>());
     }
-    
+
     public Joueur comparerCombinaison() {
         return new Joueur();
     }
@@ -59,5 +59,15 @@ public class TuileBorne {
         if (this.controle == null) {
             this.controle = j;
         } //TODO : Changer le code de la méthode avec les calculs de points (maybe type de retour de type Joueur/Boolean)
+    }
+
+    @Override
+    public String toString() {
+        String controleur = (this.controle == null) ? "aucun" : "Joueur " + this.controle.getId();
+        StringBuilder cartes = new StringBuilder();
+        for (Map.Entry<Joueur, List<Carte>> entree : this.CartesJoueurs.entrySet()) {
+            cartes.append(" J").append(entree.getKey().getId()).append(entree.getValue());
+        }
+        return "Tuile " + this.numero + " [controle: " + controleur + ",  cartes:" + cartes + "]";
     }
 }

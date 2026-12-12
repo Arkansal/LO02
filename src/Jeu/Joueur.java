@@ -26,6 +26,10 @@ public class Joueur {
         this.partie = Jeu.getInstance();
     }
 
+    public int getId(){
+        return this.id;
+    }
+
     public ArrayList<Carte> getMain() {
         return this.main;
     }
@@ -69,5 +73,14 @@ public class Joueur {
         for(int i = 0; i < nbr; i++) {
             this.main.add(this.partie.getPiocheTacitque().piocher());
         }
+    }
+
+    @Override
+    public String toString() {
+        String affichage = "Joueur " + this.id;
+        if (!(strategie instanceof Humaine))
+            affichage += " (" + this.strategie.getClass() + ")";
+        affichage += "  Main: " + this.main;
+        return affichage;
     }
 }
