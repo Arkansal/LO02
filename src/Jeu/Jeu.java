@@ -45,11 +45,33 @@ public class Jeu {
     public void lancer() {
         this.piocheClan.melanger();
         this.piocheTactique.melanger();
-        for(Joueur j : this.joueurs) {
+        for (Joueur j : this.joueurs) {
             j.piocherClan(6);
         }
         System.out.println("============= Bienvenu dans votre Partie de Shotten totten =============");
-        this.joueurActuel.jouerTour();
+
+        while (true) {
+            if (!peutJouer(this.joueurActuel)) {
+                Joueur suivant = getJoueurSuivant(this.joueurActuel);
+                if (!peutJouer(suivant)) {
+                    System.out.println("Fin de partie : aucun coup possible, match nul.");
+                    break;
+                }
+                this.joueurActuel = suivant;
+                continue;
+            }
+
+            afficherPartie();
+            this.joueurActuel.jouerTour();
+
+            if (verifierVictoire(this.joueurActuel)) {
+                afficherPartie();
+                System.out.println("Victoire du Joueur " + this.joueurActuel.getId() + " !");
+                break;
+            }
+
+            this.joueurActuel = getJoueurSuivant(this.joueurActuel);
+        }
     }
 
     public void pause() {}
@@ -77,8 +99,25 @@ public class Jeu {
         j.jouerTour();
     }
 
+    public boolean peutJouer(Joueur j) {
+        if (j.getMain().isEmpty()) {
+            return false;
+        }
+        for (TuileBorne b : this.bornes) {
+            if (b.getControle() == null && b.getCartes(j).size() < 3) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public void afficherPartie() {
-        //TODO : Afficher l'état de la partie avec le syteme
+        System.out.println("\n--- Etat de la partie ---");
+        for (TuileBorne b : this.bornes) {
+            System.out.println(b);
+        }
+        System.out.println(this.piocheClan);
+        System.out.println("Tour du Joueur " + this.joueurActuel.getId());
     }
 
     public void veuxRevendiquer(Joueur j) {
