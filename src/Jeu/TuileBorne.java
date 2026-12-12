@@ -5,6 +5,9 @@ import java.util.List;
 import java.util.HashMap;
 import java.util.Map;
 
+import java.util.Collections;
+import Carte.CarteClan;
+
 import Carte.Carte;
 
 public class TuileBorne {
@@ -51,14 +54,76 @@ public class TuileBorne {
         return CartesJoueurs.getOrDefault(j, new ArrayList<>());
     }
 
+    private int evaluerCombinaison(List<Carte> cartes) {
+        if (cartes == null || cartes.size() < 3) {
+            return 0;
+        }
+        List<Integer> valeurs = new ArrayList<>();
+        boolean memeCouleur = true;
+        CarteClan premiere = null;
+        int somme = 0;
+
+        for (Carte c : cartes) {
+            if (!(c instanceof CarteClan)) {
+                return 0;
+            }
+            CarteClan clan = (CarteClan) c;
+            if (premiere == null) {
+                premiere = clan;
+            } else if (clan.getCouleur() != premiere.getCouleur()) {
+                memeCouleur = false;
+            }
+            valeurs.add(clan.getNum());
+            somme += clan.getNum();
+        }
+
+        Collections.sort(valeurs);
+        boolean brelan = valeurs.get(0).equals(valeurs.get(1)) && valeurs.get(1).equals(valeurs.get(2));
+        boolean suite = (valeurs.get(1) == valeurs.get(0) + 1) && (valeurs.get(2) == valeurs.get(1) + 1);
+
+        int rang = 1;
+        if (suite && memeCouleur) {
+            rang = 5;
+        } else if (brelan) {
+            rang = 4;
+        } else if (memeCouleur) {
+            rang = 3;
+        } else if (suite) {
+            rang = 2;
+        }
+
+        return rang * 100 + somme;
+    }
+
     public Joueur comparerCombinaison() {
-        return new Joueur();
+        if (this.CartesJoueurs.size() < 2) {
+            return null;
+        }
+        Joueur gagnant = null;
+        int meilleurScore = 0;
+        boolean egalite = false;
+
+        for (Map.Entry<Joueur, List<Carte>> entree : this.CartesJoueurs.entrySet()) {
+            int score = evaluerCombinaison(entree.getValue());
+            if (score == 0) {
+                return null;
+            }
+            if (score > meilleurScore) {
+                meilleurScore = score;
+                gagnant = entree.getKey();
+                egalite = false;
+            } else if (score == meilleurScore) {
+                egalite = true;
+            }
+        }
+
+        return egalite ? null : gagnant;
     }
 
     public void revendiquer(Joueur j) {
         if (this.controle == null) {
             this.controle = j;
-        } //TODO : Changer le code de la méthode avec les calculs de points (maybe type de retour de type Joueur/Boolean)
+        }
     }
 
     @Override
