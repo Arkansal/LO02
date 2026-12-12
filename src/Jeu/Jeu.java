@@ -56,7 +56,22 @@ public class Jeu {
 
     public void stop() {}
 
-    public boolean verifierVictoire(Joueur j) { return false; }
+    public boolean verifierVictoire(Joueur j) {
+        int total = 0;
+        int consecutives = 0;
+        for (TuileBorne b : this.bornes) {
+            if (j.equals(b.getControle())) {
+                total++;
+                consecutives++;
+                if (total >= 5 || consecutives >= 3) {
+                    return true;
+                }
+            } else {
+                consecutives = 0;
+            }
+        }
+        return false;
+    }
 
     public void joueurSuivant(Joueur j) {
         j.jouerTour();
@@ -79,7 +94,7 @@ public class Jeu {
                 case 1 :
                      revendiquerTuile(j);
                      break;
-                case 2 : 
+                case 2 :
                     System.out.println("Ne revendique pas");
                     break;
                 default:
@@ -183,7 +198,7 @@ public class Jeu {
     public Joueur getJoueurSuivant(Joueur j) {
         int index = this.joueurs.indexOf(j);
         return this.joueurs.get((index + 1) % this.joueurs.size());
-    }   
+    }
 
     public LinkedHashSet<TuileBorne> getBornes() {
         return this.bornes;
