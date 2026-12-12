@@ -1,14 +1,15 @@
 package Carte.CartesTactiques;
 
-import Carte.CarteTactique;
+public class Espion extends CarteElite {
 
-public class Espion extends CarteTactique {
-    
     public Espion() {
         super("Espion");
+        this.numero = 7;
     }
 
+    @Override
     public void appliquerEffet() {
-        //TODO : Ajouter Effet
+        this.couleur = demanderCouleur();
+        this.numero = 7;
     }
 }

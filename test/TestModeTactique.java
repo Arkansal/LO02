@@ -5,6 +5,9 @@ import Carte.Carte;
 import Carte.CarteClan;
 import Carte.CarteTactique;
 import Carte.Couleur;
+import Carte.CartesTactiques.Espion;
+import Carte.CartesTactiques.Joker;
+import Carte.CartesTactiques.PorteBouclier;
 import Jeu.Coup;
 import Jeu.Jeu;
 import Jeu.Joueur;
@@ -19,6 +22,7 @@ public class TestModeTactique {
         testerInitialisationTactique(jeu);
         testerLimiteTactique(jeu);
         testerBlocageJouerTour(jeu);
+        testerCartesElite();
     }
 
     private static void testerInitialisationTactique(Jeu jeu) {
@@ -81,5 +85,21 @@ public class TestModeTactique {
         j1.jouerTour();
         System.out.println("Tactique refusee dans jouerTour : " + j1.getMain().contains(tactiqueRefusee));
         System.out.println("Clan acceptee dans jouerTour : " + !j1.getMain().contains(clanValide));
+    }
+
+    private static void testerCartesElite() {
+        Couleur attendue = Couleur.values()[0];
+
+        Joker joker = new Joker();
+        joker.appliquerEffet();
+        System.out.println("Joker effet OK : " + (joker.getNum() == 9 && joker.getCouleur() == attendue));
+
+        Espion espion = new Espion();
+        espion.appliquerEffet();
+        System.out.println("Espion effet OK : " + (espion.getNum() == 7 && espion.getCouleur() == attendue));
+
+        PorteBouclier pb = new PorteBouclier();
+        pb.appliquerEffet();
+        System.out.println("PorteBouclier effet OK : " + (pb.getNum() == 3 && pb.getCouleur() == attendue));
     }
 }

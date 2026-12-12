@@ -1,14 +1,14 @@
 package Carte.CartesTactiques;
 
-import Carte.CarteTactique;
+public class Joker extends CarteElite {
 
-public class Joker extends CarteTactique {
-    
     public Joker() {
         super("Joker");
     }
 
+    @Override
     public void appliquerEffet() {
-        //TODO : Ajouter Effet
+        this.couleur = demanderCouleur();
+        this.numero = demanderNumero(1, 9);
     }
 }

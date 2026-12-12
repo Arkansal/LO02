@@ -1,14 +1,14 @@
 package Carte.CartesTactiques;
 
-import Carte.CarteTactique;
+public class PorteBouclier extends CarteElite {
 
-public class PorteBouclier extends CarteTactique {
-    
     public PorteBouclier() {
-        super("Porte boublier");
+        super("Porte-Bouclier");
     }
 
+    @Override
     public void appliquerEffet() {
-        //TODO : Ajouter Effet
+        this.couleur = demanderCouleur();
+        this.numero = demanderNumero(1, 3);
     }
 }
