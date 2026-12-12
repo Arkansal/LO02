@@ -17,4 +17,9 @@ public abstract class Pioche<T extends Carte> {
     public boolean estVide() {
         return cartes.isEmpty();
     }
+
+    @Override
+    public String toString() {
+        return this.getClass().getSimpleName() + " : " + this.cartes.size() + " cartes restantes";
+    }
 }
