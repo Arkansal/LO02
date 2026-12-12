@@ -62,8 +62,12 @@ public class Joueur implements Serializable {
         }
 
         if (!this.main.isEmpty()) {
-            Coup coup = this.strategie.choisirCoup(this.main, Jeu.getInstance().getBornes());
-            poseCarte(coup);
+            Coup coup = this.strategie.choisirCoup(this.main, this.partie.getBornes());
+            while (coup.getCarte() instanceof CarteTactique && !this.peutJouerTactique()) {
+                System.out.println("Vous ne pouvez pas jouer plus d'une carte Tactique d'avance sur votre adversaire.");
+                coup = this.strategie.choisirCoup(this.main, this.partie.getBornes());
+            }
+            this.poseCarte(coup);
         }
 
         if (humaine && Jeu.getInstance().aBorneRevendiquable(this)) {

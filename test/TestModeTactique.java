@@ -1,9 +1,14 @@
 import java.io.ByteArrayInputStream;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import Carte.Carte;
+import Carte.CarteClan;
 import Carte.CarteTactique;
+import Carte.Couleur;
 import Jeu.Coup;
 import Jeu.Jeu;
 import Jeu.Joueur;
+import Jeu.Strategie;
 import Jeu.TuileBorne;
 
 public class TestModeTactique {
@@ -13,6 +18,7 @@ public class TestModeTactique {
 
         testerInitialisationTactique(jeu);
         testerLimiteTactique(jeu);
+        testerBlocageJouerTour(jeu);
     }
 
     private static void testerInitialisationTactique(Jeu jeu) {
@@ -44,5 +50,36 @@ public class TestModeTactique {
         Carte tactiqueJ2 = j2.getMain().get(j2.getMain().size() - 1);
         j2.poseCarte(new Coup(tactiqueJ2, borne, j2));
         System.out.println("J1 debloque apres Tactique de J2 (1 vs 1) : " + j1.peutJouerTactique());
+    }
+
+    private static void testerBlocageJouerTour(Jeu jeu) {
+        Joueur j1 = jeu.getJoueurActuel();
+        TuileBorne borne = jeu.getBornes().iterator().next();
+
+        j1.piocherTactique(1);
+        Carte tactiqueAvance = j1.getMain().get(j1.getMain().size() - 1);
+        j1.poseCarte(new Coup(tactiqueAvance, borne, j1));
+
+        j1.piocherTactique(1);
+        Carte tactiqueRefusee = j1.getMain().get(j1.getMain().size() - 1);
+        Carte clanValide = new CarteClan(5, Couleur.BLEU);
+        j1.getMain().add(clanValide);
+
+        j1.setStrategie(new Strategie() {
+            private int appel = 0;
+
+            @Override
+            public Coup choisirCoup(ArrayList<Carte> main, LinkedHashSet<TuileBorne> bornes) {
+                appel++;
+                if (appel == 1) {
+                    return new Coup(tactiqueRefusee, borne, j1);
+                }
+                return new Coup(clanValide, borne, j1);
+            }
+        });
+
+        j1.jouerTour();
+        System.out.println("Tactique refusee dans jouerTour : " + j1.getMain().contains(tactiqueRefusee));
+        System.out.println("Clan acceptee dans jouerTour : " + !j1.getMain().contains(clanValide));
     }
 }
