@@ -120,10 +120,16 @@ public class TuileBorne {
         return egalite ? null : gagnant;
     }
 
-    public void revendiquer(Joueur j) {
-        if (this.controle == null) {
-            this.controle = j;
+    public boolean revendiquer(Joueur j) {
+        if (this.controle != null || getCartes(j).size() < 3) {
+            return false;
         }
+        Joueur gagnant = comparerCombinaison();
+        if (gagnant == j) {
+            this.controle = j;
+            return true;
+        }
+        return false;
     }
 
     @Override
