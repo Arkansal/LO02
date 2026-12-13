@@ -42,6 +42,23 @@ public class TuileBorne implements Serializable {
         return this.controle == null && getCartes(j).size() == this.maxCartes;
     }
 
+    public boolean estControlee() {
+        return this.controle != null;
+    }
+
+    public boolean retirerCarte(Joueur j, Carte c) {
+        if (this.controle != null || c == null) {
+            return false;
+        }
+        List<Carte> cartes = CartesJoueurs.get(j);
+        if (cartes != null && cartes.remove(c)) {
+            if (this.premierComplet == j && cartes.size() < this.maxCartes) {
+                this.premierComplet = null;
+            }
+            return true;
+        }
+        return false;
+    }
 
     public int getNumero() {
         return this.numero;

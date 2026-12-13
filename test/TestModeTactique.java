@@ -10,6 +10,7 @@ import Carte.CartesTactiques.Joker;
 import Carte.CartesTactiques.PorteBouclier;
 import Carte.CartesTactiques.ColinMaillard;
 import Carte.CartesTactiques.CombatDeBoue;
+import Carte.CartesTactiques.ChasseurDeTetes;
 import Jeu.Coup;
 import Jeu.Jeu;
 import Jeu.Joueur;
@@ -27,6 +28,7 @@ public class TestModeTactique {
         testerCartesElite();
         testerEvaluationCarteElite(jeu);
         testerModeCombat(jeu);
+        testerChasseurDeTetes(jeu);
     }
 
     private static void testerInitialisationTactique(Jeu jeu) {
@@ -148,5 +150,18 @@ public class TestModeTactique {
         System.out.println("CombatDeBoue non revendicable a 3 cartes : " + !borneBoue.estRevendicable(j1));
         borneBoue.ajouterCarte(j1, new CarteClan(4, Couleur.ROUGE));
         System.out.println("CombatDeBoue revendicable a 4 cartes : " + borneBoue.estRevendicable(j1));
+    }
+    private static void testerChasseurDeTetes(Jeu jeu) {
+        Joueur j1 = jeu.getJoueurActuel();
+        TuileBorne borne = jeu.getBornes().iterator().next();
+
+        ChasseurDeTetes cdt = new ChasseurDeTetes();
+        j1.getMain().add(cdt);
+        int tailleAvant = j1.getMain().size();
+        j1.poseCarte(new Coup(cdt, borne, j1));
+
+        System.out.println("ChasseurDeTetes main OK : " + (j1.getMain().size() == tailleAvant));
+        System.out.println("Avant : " + tailleAvant + " | Apres : " + j1.getMain().size());
+        System.out.println("ChasseurDeTetes retiree de la main : " + !j1.getMain().contains(cdt));
     }
 }

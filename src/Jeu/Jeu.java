@@ -17,6 +17,9 @@ import Jeu.Strategies.Humaine;
 import Jeu.Strategies.Offensive;
 import Pioche.PiocheClan;
 import Pioche.PiocheTactique;
+import Carte.Carte;
+import Carte.CarteClan;
+import Carte.CarteTactique;
 
 public class Jeu implements Serializable {
     private static Jeu instance;
@@ -29,6 +32,7 @@ public class Jeu implements Serializable {
     private static final long serialVersionUID = 1L;
     private boolean partieDemarree = false;
     private boolean modeTactique = false;
+    private ArrayList<Carte> defausse = new ArrayList<>();
 
     private Jeu() {
         instance = this;
@@ -104,6 +108,28 @@ public class Jeu implements Serializable {
     public void pause() {}
 
     public void stop() {}
+
+    public void defausser(Carte c) {
+        if (c != null) {
+            this.defausse.add(c);
+        }
+    }
+
+    public ArrayList<Carte> getDefausse() {
+        return this.defausse;
+    }
+
+    public void remettreSousPioche(Carte c) {
+        if (c instanceof CarteTactique) {
+            if (this.piocheTactique != null) {
+                this.piocheTactique.ajouterSous((CarteTactique) c);
+            }
+        } else if (c instanceof CarteClan) {
+            if (this.piocheClan != null) {
+                this.piocheClan.ajouterSous((CarteClan) c);
+            }
+        }
+    }
 
     public boolean verifierVictoire(Joueur j) {
         int total = 0;

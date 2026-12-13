@@ -19,6 +19,12 @@ public abstract class Pioche<T extends Carte> implements Serializable {
         return cartes.isEmpty();
     }
 
+    public void ajouterSous(T c) {
+        if (c != null) {
+            this.cartes.add(0, c);
+        }
+    }
+
     @Override
     public String toString() {
         return this.getClass().getSimpleName() + " : " + this.cartes.size() + " cartes restantes";
