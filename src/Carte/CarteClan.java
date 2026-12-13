@@ -34,4 +34,9 @@ public class CarteClan extends Carte {
     public boolean peutAvoirCouleur(Couleur c) {
         return this.couleur == c;
     }
+
+    @Override
+    public String toString() {
+        return this.couleur + " " + this.numero;
+    }
 }

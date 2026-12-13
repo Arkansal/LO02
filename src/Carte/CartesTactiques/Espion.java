@@ -1,25 +1,20 @@
 package Carte.CartesTactiques;
 
-import Carte.CarteTactique;
 import Carte.Couleur;
 
-public class Espion extends CarteTactique {
-    private Couleur couleur;
-    
+public class Espion extends CarteElite {
+
     public Espion() {
         super("Espion");
+        this.numero = 7;
     }
 
-    public Couleur getCouleur() {
-        return this.couleur;
-    }
-
-    public void setCouleur(Couleur couleur) {
-        this.couleur = couleur;
-    }
-
+    @Override
     public void appliquerEffet() {
-        //TODO : Ajouter Effet
+        if (this.couleur == null) {
+            this.couleur = demanderCouleur();
+        }
+        this.numero = 7;
     }
 
     @Override

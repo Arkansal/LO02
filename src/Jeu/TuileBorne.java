@@ -4,13 +4,17 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.HashMap;
 import java.util.Map;
+import java.io.Serializable;
+
+import java.util.Collections;
+import Carte.CarteClan;
 
 import Carte.Carte;
 import Carte.Couleur;
 import Carte.CartesTactiques.ColinMaillard;
 import Carte.CartesTactiques.CombatDeBoue;
 
-public class TuileBorne {
+public class TuileBorne implements Serializable {
     private int numero;
     private Joueur controle = null;
     private Map<Joueur, List<Carte>> CartesJoueurs = new HashMap<>();
@@ -30,11 +34,19 @@ public class TuileBorne {
         }
     }
 
+    public int getMaxCartes() {
+        return getNbCartesRequises();
+    }
+
     public void setCombatDeBoue(boolean combatDeBoue) {
         this.combatDeBoue = combatDeBoue;
         if (combatDeBoue) {
             this.premierPlein = null;
         }
+    }
+
+    public void activerCombatDeBoue() {
+        setCombatDeBoue(true);
     }
 
     public boolean isCombatDeBoue() {
@@ -43,6 +55,10 @@ public class TuileBorne {
 
     public void setColinMaillard(boolean colinMaillard) {
         this.colinMaillard = colinMaillard;
+    }
+
+    public void activerColinMaillard() {
+        setColinMaillard(true);
     }
 
     public boolean isColinMaillard() {
@@ -74,6 +90,24 @@ public class TuileBorne {
         return AjouterCarte(j, c);
     }
 
+    public boolean estControlee() {
+        return this.controle != null;
+    }
+
+    public boolean retirerCarte(Joueur j, Carte c) {
+        if (this.controle != null || c == null) {
+            return false;
+        }
+        List<Carte> cartes = CartesJoueurs.get(j);
+        if (cartes != null && cartes.remove(c)) {
+            if (this.premierPlein == j && cartes.size() < getNbCartesRequises()) {
+                this.premierPlein = null;
+            }
+            return true;
+        }
+        return false;
+    }
+
     public boolean estRevendicable(Joueur j) {
         if (this.controle != null || !estPleine(j)) {
             return false;
@@ -102,21 +136,45 @@ public class TuileBorne {
     }
 
     public Joueur comparerCombinaison() {
+        if (this.CartesJoueurs.size() < 2) {
+            return null;
+        }
         Joueur gagnant = null;
-        int meilleurScore = -1;
+        int meilleurScore = 0;
+        boolean egalite = false;
 
         for (Joueur j : CartesJoueurs.keySet()) {
             List<Carte> cartes = CartesJoueurs.get(j);
             int score = calculerPoints(cartes);
+            if (score == 0) {
+                return null;
+            }
             if (score > meilleurScore) {
                 meilleurScore = score;
                 gagnant = j;
-            } else if (score == meilleurScore && j == this.premierPlein) {
-                gagnant = j;
+                egalite = false;
+            } else if (score == meilleurScore) {
+                egalite = true;
             }
         }
 
+        if (egalite) {
+            return this.premierPlein;
+        }
         return gagnant;
+    }
+
+    public boolean revendiquer(Joueur j) {
+        if (this.controle != null || !estPleine(j)) {
+            return false;
+        }
+        Joueur gagnant = comparerCombinaison();
+        if (gagnant == j) {
+            this.controle = j;
+            j.getBornes().add(this);
+            return true;
+        }
+        return false;
     }
 
     public void revendiquer() {
@@ -293,5 +351,15 @@ public class TuileBorne {
         } else {
             return false;
         }
+    }
+
+    @Override
+    public String toString() {
+        String controleur = (this.controle == null) ? "aucun" : "Joueur " + this.controle.getId();
+        StringBuilder cartes = new StringBuilder();
+        for (Map.Entry<Joueur, List<Carte>> entree : this.CartesJoueurs.entrySet()) {
+            cartes.append(" J").append(entree.getKey().getId()).append(entree.getValue());
+        }
+        return "Tuile " + this.numero + " [controle: " + controleur + ",  cartes:" + cartes + "]";
     }
 }

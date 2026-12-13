@@ -4,8 +4,12 @@ import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.Scanner;
 
+
 import Carte.Carte;
+import Carte.CarteClan;
 import Carte.Couleur;
+import Carte.CartesTactiques.CarteElite;
+import Carte.CartesTactiques.ChasseurDeTetes;
 import Carte.CartesTactiques.Espion;
 import Carte.CartesTactiques.Joker;
 import Carte.CartesTactiques.PorteBouclier;
@@ -22,8 +26,14 @@ public class Humaine implements Strategie {
         Scanner scanner = Jeu.getInstance().getScanner();
 
         Carte carteChoisie = choisirCarte(main, scanner);
-        TuileBorne borneChoisie = choisirBorne(bornes, scanner, j);
-        if(carteChoisie == null || borneChoisie == null) {
+        TuileBorne borneChoisie;
+        if (carteChoisie instanceof ChasseurDeTetes) {
+            borneChoisie = bornes.iterator().next();
+        } else {
+            boolean besoinPlace = (carteChoisie instanceof CarteClan || carteChoisie instanceof CarteElite);
+            borneChoisie = choisirBorne(bornes, scanner, j, besoinPlace);
+        }
+        if (carteChoisie == null || borneChoisie == null) {
             return choisirCoup(main, bornes, j);
         }
 
@@ -113,8 +123,16 @@ public class Humaine implements Strategie {
         }
     }
 
-    private TuileBorne choisirBorne(LinkedHashSet<TuileBorne> bornes, Scanner scanner, Joueur j) {
-        ArrayList<TuileBorne> bornesOptions = new ArrayList<>(bornes);
+    private TuileBorne choisirBorne(LinkedHashSet<TuileBorne> bornes, Scanner scanner, Joueur j, boolean besoinPlace) {
+        ArrayList<TuileBorne> bornesOptions = new ArrayList<>();
+        for (TuileBorne b : bornes) {
+            if (b.getControle() == null && (!besoinPlace || !b.estPleine(j))) {
+                bornesOptions.add(b);
+            }
+        }
+        if (bornesOptions.isEmpty()) {
+            return null;
+        }
 
         while (true) {
             System.out.println("Sur quelle borne voulez-vous jouer ?");
@@ -127,15 +145,13 @@ public class Humaine implements Strategie {
                 scanner.nextLine();
                 if (choix >= 1 && choix <= bornesOptions.size()) {
                     TuileBorne choisie = bornesOptions.get(choix - 1);
-                    if (choisie.estPleine(j)) {
-                        System.out.println("Cette borne a déjà " + 3 + " cartes, choisissez-en une autre.");
-                        continue;
-                    }
                     System.out.println("Borne sélectionnée : " + choisie);
                     return choisie;
                 }
             } else if (scanner.hasNextLine()) {
                 scanner.nextLine();
+            } else {
+                throw new IllegalStateException("Flux d'entrée fermé avant la sélection d'une borne.");
             }
             System.out.println("Choix non valide, veuillez réessayer");
         }

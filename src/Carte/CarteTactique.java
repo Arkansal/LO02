@@ -15,6 +15,11 @@ public abstract class CarteTactique extends Carte {
         this.name = s;
     }
 
-    public abstract void appliquerEffet(); 
+    public abstract void appliquerEffet();
     //TODO : Ajouter Jeu dans les arguments de la méthodes, ajouter toutes les cartes tactiques
+
+    @Override
+    public String toString() {
+        return "Tactique : " + this.name;
+    }
 }

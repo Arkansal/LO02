@@ -1,9 +1,9 @@
 package Carte;
 
-public abstract class Carte {
-    public String toString() {
-        return "TEST";
-    }
+import java.io.Serializable;
+
+public abstract class Carte implements Serializable {
+    public abstract String toString();
 
     public boolean peutAvoirValeur(int v) {
         return false;

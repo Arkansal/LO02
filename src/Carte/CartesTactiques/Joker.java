@@ -1,34 +1,21 @@
 package Carte.CartesTactiques;
 
-import Carte.CarteTactique;
 import Carte.Couleur;
 
-public class Joker extends CarteTactique {
-    private int numero;
-    private Couleur couleur;
-    
+public class Joker extends CarteElite {
+
     public Joker() {
         super("Joker");
     }
 
-    public int getNumero() {
-        return this.numero;
-    }
-
-    public void setNumero(int numero) {
-        this.numero = numero;
-    }
-
-    public Couleur getCouleur() {
-        return this.couleur;
-    }
-
-    public void setCouleur(Couleur couleur) {
-        this.couleur = couleur;
-    }
-
+    @Override
     public void appliquerEffet() {
-        //TODO : Ajouter Effet
+        if (this.couleur == null) {
+            this.couleur = demanderCouleur();
+        }
+        if (this.numero <= 0) {
+            this.numero = demanderNumero(1, 9);
+        }
     }
 
     @Override
