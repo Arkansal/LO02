@@ -13,6 +13,7 @@ import Carte.CartesTactiques.CombatDeBoue;
 import Carte.CartesTactiques.ChasseurDeTetes;
 import Carte.CartesTactiques.Stratege;
 import Carte.CartesTactiques.Banshee;
+import Carte.CartesTactiques.Traitre;
 import Jeu.Coup;
 import Jeu.Jeu;
 import Jeu.Joueur;
@@ -33,6 +34,7 @@ public class TestModeTactique {
         testerChasseurDeTetes(jeu);
         testerStratege(jeu);
         testerBanshee(jeu);
+        testerTraitre(jeu);
     }
 
     private static void testerInitialisationTactique(Jeu jeu) {
@@ -207,5 +209,24 @@ public class TestModeTactique {
         boolean dansDefausse = jeu.getDefausse().contains(c);
 
         System.out.println("Banshee effet OK : " + (ok && retiree && dansDefausse));
+    }
+
+    private static void testerTraitre(Jeu jeu) {
+        Joueur j1 = jeu.getJoueurActuel();
+        Joueur j2 = jeu.getJoueurSuivant(j1);
+        TuileBorne borneSource = new TuileBorne(6);
+        TuileBorne borneDest = new TuileBorne(7);
+        CarteClan c = new CarteClan(8, Couleur.BLEU);
+        Joker joker = new Joker();
+        borneSource.ajouterCarte(j2, c);
+        borneSource.ajouterCarte(j2, joker);
+
+        Traitre traitre = new Traitre();
+        boolean refuseTactique = !traitre.appliquerEffet(j1, j2, borneSource, joker, borneDest);
+        boolean ok = traitre.appliquerEffet(j1, j2, borneSource, c, borneDest);
+        boolean retiree = !borneSource.getCartes(j2).contains(c);
+        boolean ajoutee = borneDest.getCartes(j1).contains(c);
+
+        System.out.println("Traitre effet OK : " + (refuseTactique && ok && retiree && ajoutee));
     }
 }
