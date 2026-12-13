@@ -9,6 +9,7 @@ import Carte.CarteClan;
 import Carte.CarteTactique;
 import Carte.CartesTactiques.ColinMaillard;
 import Carte.CartesTactiques.CombatDeBoue;
+import Carte.CartesTactiques.Stratege;
 import Jeu.Strategies.Humaine;
 
 public class Joueur implements Serializable {
@@ -114,6 +115,17 @@ public class Joueur implements Serializable {
         }
     }
 
+    public void reprendreCartes(TuileBorne borne) {
+        if (borne.getControle() != null) {
+            return;
+        }
+        ArrayList<Carte> cartes = new ArrayList<>(borne.getCartes(this));
+        for (Carte c : cartes) {
+            borne.retirerCarte(this, c);
+            this.main.add(c);
+        }
+    }
+
     public void poseCarte(Coup coup) {
         if (coup != null && coup.getBorne() != null && coup.getCarte() != null) {
             if (coup.getCarte() instanceof ColinMaillard) {
@@ -122,6 +134,11 @@ public class Joueur implements Serializable {
             } else if (coup.getCarte() instanceof CombatDeBoue) {
                 coup.getBorne().activerCombatDeBoue();
                 this.nbTactiquesJouees++;
+            }else if (coup.getCarte() instanceof Stratege) {
+                this.nbTactiquesJouees++;
+                this.main.remove(coup.getCarte());
+                ((Stratege) coup.getCarte()).appliquerEffet(this, coup.getBorne());
+                this.partie.getPiocheTacitque().ajouterSous((CarteTactique) coup.getCarte());
             } else {
                 if (coup.getCarte() instanceof CarteTactique) {
                     ((CarteTactique) coup.getCarte()).appliquerEffet();

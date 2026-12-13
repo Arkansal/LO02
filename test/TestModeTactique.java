@@ -11,6 +11,7 @@ import Carte.CartesTactiques.PorteBouclier;
 import Carte.CartesTactiques.ColinMaillard;
 import Carte.CartesTactiques.CombatDeBoue;
 import Carte.CartesTactiques.ChasseurDeTetes;
+import Carte.CartesTactiques.Stratege;
 import Jeu.Coup;
 import Jeu.Jeu;
 import Jeu.Joueur;
@@ -29,6 +30,7 @@ public class TestModeTactique {
         testerEvaluationCarteElite(jeu);
         testerModeCombat(jeu);
         testerChasseurDeTetes(jeu);
+        testerStratege(jeu);
     }
 
     private static void testerInitialisationTactique(Jeu jeu) {
@@ -163,5 +165,25 @@ public class TestModeTactique {
         System.out.println("ChasseurDeTetes main OK : " + (j1.getMain().size() == tailleAvant));
         System.out.println("Avant : " + tailleAvant + " | Apres : " + j1.getMain().size());
         System.out.println("ChasseurDeTetes retiree de la main : " + !j1.getMain().contains(cdt));
+    }
+
+    private static void testerStratege(Jeu jeu) {
+        Joueur j1 = jeu.getJoueurActuel();
+        TuileBorne borne = jeu.getBornes().iterator().next();
+
+        CarteClan clan = new CarteClan(5, Couleur.VERT);
+        j1.getMain().add(clan);
+        j1.poseCarte(new Coup(clan, borne, j1));
+
+        System.out.println("Main avant Stratege : " + j1.getMain());
+
+        Stratege stratege = new Stratege();
+        j1.getMain().add(stratege);
+        j1.poseCarte(new Coup(stratege, borne, j1));
+
+        System.out.println("Main apres Stratege : " + j1.getMain());
+
+        boolean cartesRecuperees = borne.getCartes(j1).isEmpty() && j1.getMain().contains(clan);
+        System.out.println("Stratege cartes recuperees : " + cartesRecuperees);
     }
 }
