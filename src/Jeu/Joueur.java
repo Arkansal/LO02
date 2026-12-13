@@ -7,6 +7,8 @@ import java.io.Serializable;
 import Carte.Carte;
 import Carte.CarteClan;
 import Carte.CarteTactique;
+import Carte.CartesTactiques.ColinMaillard;
+import Carte.CartesTactiques.CombatDeBoue;
 import Jeu.Strategies.Humaine;
 
 public class Joueur implements Serializable {
@@ -114,11 +116,19 @@ public class Joueur implements Serializable {
 
     public void poseCarte(Coup coup) {
         if (coup != null && coup.getBorne() != null && coup.getCarte() != null) {
-            if (coup.getCarte() instanceof CarteTactique) {
-                ((CarteTactique) coup.getCarte()).appliquerEffet();
+            if (coup.getCarte() instanceof ColinMaillard) {
+                coup.getBorne().activerColinMaillard();
                 this.nbTactiquesJouees++;
+            } else if (coup.getCarte() instanceof CombatDeBoue) {
+                coup.getBorne().activerCombatDeBoue();
+                this.nbTactiquesJouees++;
+            } else {
+                if (coup.getCarte() instanceof CarteTactique) {
+                    ((CarteTactique) coup.getCarte()).appliquerEffet();
+                    this.nbTactiquesJouees++;
+                }
+                coup.getBorne().ajouterCarte(coup.getJoueur(), coup.getCarte());
             }
-            coup.getBorne().AjouterCarte(coup.getJoueur(), coup.getCarte());
             this.main.remove(coup.getCarte());
         }
     }

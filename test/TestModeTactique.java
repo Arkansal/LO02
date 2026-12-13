@@ -8,6 +8,8 @@ import Carte.Couleur;
 import Carte.CartesTactiques.Espion;
 import Carte.CartesTactiques.Joker;
 import Carte.CartesTactiques.PorteBouclier;
+import Carte.CartesTactiques.ColinMaillard;
+import Carte.CartesTactiques.CombatDeBoue;
 import Jeu.Coup;
 import Jeu.Jeu;
 import Jeu.Joueur;
@@ -24,6 +26,7 @@ public class TestModeTactique {
         testerBlocageJouerTour(jeu);
         testerCartesElite();
         testerEvaluationCarteElite(jeu);
+        testerModeCombat(jeu);
     }
 
     private static void testerInitialisationTactique(Jeu jeu) {
@@ -112,14 +115,38 @@ public class TestModeTactique {
         joker.setCouleur(Couleur.ROUGE);
         joker.setNum(9);
 
-        borne.AjouterCarte(j1, new CarteClan(7, Couleur.ROUGE));
-        borne.AjouterCarte(j1, new CarteClan(8, Couleur.ROUGE));
-        borne.AjouterCarte(j1, joker);
+        borne.ajouterCarte(j1, new CarteClan(7, Couleur.ROUGE));
+        borne.ajouterCarte(j1, new CarteClan(8, Couleur.ROUGE));
+        borne.ajouterCarte(j1, joker);
 
-        borne.AjouterCarte(j2, new CarteClan(9, Couleur.BLEU));
-        borne.AjouterCarte(j2, new CarteClan(9, Couleur.VERT));
-        borne.AjouterCarte(j2, new CarteClan(9, Couleur.JAUNE));
+        borne.ajouterCarte(j2, new CarteClan(9, Couleur.BLEU));
+        borne.ajouterCarte(j2, new CarteClan(9, Couleur.VERT));
+        borne.ajouterCarte(j2, new CarteClan(9, Couleur.JAUNE));
 
         System.out.println("Suite-Couleur avec Joker bat Brelan : " + (borne.comparerCombinaison() == j1));
+    }
+
+    private static void testerModeCombat(Jeu jeu) {
+        Joueur j1 = jeu.getJoueurActuel();
+        Joueur j2 = jeu.getJoueurSuivant(j1);
+
+        TuileBorne borneCM = new TuileBorne(97);
+        j1.poseCarte(new Coup(new ColinMaillard(), borneCM, j1));
+        borneCM.ajouterCarte(j1, new CarteClan(9, Couleur.ROUGE));
+        borneCM.ajouterCarte(j1, new CarteClan(8, Couleur.BLEU));
+        borneCM.ajouterCarte(j1, new CarteClan(7, Couleur.VERT));
+        borneCM.ajouterCarte(j2, new CarteClan(1, Couleur.JAUNE));
+        borneCM.ajouterCarte(j2, new CarteClan(2, Couleur.JAUNE));
+        borneCM.ajouterCarte(j2, new CarteClan(3, Couleur.JAUNE));
+        System.out.println("ColinMaillard (somme 24 bat suite-couleur 6) : " + (borneCM.comparerCombinaison() == j1));
+
+        TuileBorne borneBoue = new TuileBorne(98);
+        j1.poseCarte(new Coup(new CombatDeBoue(), borneBoue, j1));
+        borneBoue.ajouterCarte(j1, new CarteClan(1, Couleur.ROUGE));
+        borneBoue.ajouterCarte(j1, new CarteClan(2, Couleur.ROUGE));
+        borneBoue.ajouterCarte(j1, new CarteClan(3, Couleur.ROUGE));
+        System.out.println("CombatDeBoue non revendicable a 3 cartes : " + !borneBoue.estRevendicable(j1));
+        borneBoue.ajouterCarte(j1, new CarteClan(4, Couleur.ROUGE));
+        System.out.println("CombatDeBoue revendicable a 4 cartes : " + borneBoue.estRevendicable(j1));
     }
 }

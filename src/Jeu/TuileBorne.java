@@ -18,17 +18,19 @@ public class TuileBorne implements Serializable {
     private Joueur controle = null;
     private Joueur premierComplet = null;
     private Map<Joueur, List<Carte>> CartesJoueurs = new HashMap<>();
+    private boolean colinMaillard = false;
+    private int maxCartes = 3;
 
     public TuileBorne(int n) {
         this.numero = n;
     }
 
-    public boolean AjouterCarte(Joueur j, Carte c) {
+    public boolean ajouterCarte(Joueur j, Carte c) {
         CartesJoueurs.putIfAbsent(j, new ArrayList<Carte>());
         List<Carte> cartes = CartesJoueurs.get(j);
-        if (cartes.size() < 3) {
+        if (cartes.size() < this.maxCartes) {
             cartes.add(c);
-            if (cartes.size() == 3 && this.premierComplet == null) {
+            if (cartes.size() == this.maxCartes && this.premierComplet == null) {
                 this.premierComplet = j;
             }
             return true;
@@ -36,18 +38,10 @@ public class TuileBorne implements Serializable {
         return false;
     }
 
-    public boolean ajouterCarte(Joueur j, Carte c) {
-        return AjouterCarte(j, c);
+    public boolean estRevendicable(Joueur j) {
+        return this.controle == null && getCartes(j).size() == this.maxCartes;
     }
 
-    public boolean estRevendicable(Joueur j) {
-        if(this.controle == null && getCartes(j).size() == 3) {
-            return true;
-        }
-        else {
-            return false;
-        }
-    }
 
     public int getNumero() {
         return this.numero;
@@ -62,7 +56,7 @@ public class TuileBorne implements Serializable {
     }
 
     private int evaluerCombinaison(List<Carte> cartes) {
-        if (cartes == null || cartes.size() < 3) {
+        if (cartes == null || cartes.size() < this.maxCartes) {
             return 0;
         }
         List<Integer> valeurs = new ArrayList<>();
@@ -97,9 +91,19 @@ public class TuileBorne implements Serializable {
             somme += val;
         }
 
+        if (this.colinMaillard) {
+            return 100 + somme;
+        }
+
         Collections.sort(valeurs);
-        boolean brelan = valeurs.get(0).equals(valeurs.get(1)) && valeurs.get(1).equals(valeurs.get(2));
-        boolean suite = (valeurs.get(1) == valeurs.get(0) + 1) && (valeurs.get(2) == valeurs.get(1) + 1);
+        boolean brelan = valeurs.get(0).equals(valeurs.get(valeurs.size() - 1));
+        boolean suite = true;
+        for (int i = 1; i < valeurs.size(); i++) {
+            if (valeurs.get(i) != valeurs.get(i - 1) + 1) {
+                suite = false;
+                break;
+            }
+        }
 
         int rang = 1;
         if (suite && memeCouleur) {
@@ -144,7 +148,7 @@ public class TuileBorne implements Serializable {
     }
 
     public boolean revendiquer(Joueur j) {
-        if (this.controle != null || getCartes(j).size() < 3) {
+        if (this.controle != null || getCartes(j).size() < this.maxCartes) {
             return false;
         }
         Joueur gagnant = comparerCombinaison();
@@ -153,6 +157,22 @@ public class TuileBorne implements Serializable {
             return true;
         }
         return false;
+    }
+
+    public void activerColinMaillard() {
+        this.colinMaillard = true;
+    }
+
+    public void activerCombatDeBoue() {
+        this.maxCartes = 4;
+    }
+
+    public boolean isColinMaillard() {
+        return this.colinMaillard;
+    }
+
+    public int getMaxCartes() {
+        return this.maxCartes;
     }
 
     @Override
