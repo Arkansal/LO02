@@ -12,6 +12,7 @@ import Carte.CartesTactiques.ColinMaillard;
 import Carte.CartesTactiques.CombatDeBoue;
 import Carte.CartesTactiques.ChasseurDeTetes;
 import Carte.CartesTactiques.Stratege;
+import Carte.CartesTactiques.Banshee;
 import Jeu.Coup;
 import Jeu.Jeu;
 import Jeu.Joueur;
@@ -31,6 +32,7 @@ public class TestModeTactique {
         testerModeCombat(jeu);
         testerChasseurDeTetes(jeu);
         testerStratege(jeu);
+        testerBanshee(jeu);
     }
 
     private static void testerInitialisationTactique(Jeu jeu) {
@@ -190,5 +192,20 @@ public class TestModeTactique {
         }
         System.out.println("Stratege retire de source : " + !source.getCartes(j1).contains(c));
         System.out.println("Stratege deplace vers autre borne : " + deplacee);
+    }
+
+    private static void testerBanshee(Jeu jeu) {
+        Joueur j1 = jeu.getJoueurActuel();
+        Joueur j2 = jeu.getJoueurSuivant(j1);
+        TuileBorne borne = new TuileBorne(8);
+        CarteClan c = new CarteClan(9, Couleur.ROUGE);
+        borne.ajouterCarte(j2, c);
+
+        Banshee banshee = new Banshee();
+        boolean ok = banshee.appliquerEffet(j2, borne, c);
+        boolean retiree = !borne.getCartes(j2).contains(c);
+        boolean dansDefausse = jeu.getDefausse().contains(c);
+
+        System.out.println("Banshee effet OK : " + (ok && retiree && dansDefausse));
     }
 }
