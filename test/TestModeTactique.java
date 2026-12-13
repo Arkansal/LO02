@@ -166,24 +166,29 @@ public class TestModeTactique {
         System.out.println("Avant : " + tailleAvant + " | Apres : " + j1.getMain().size());
         System.out.println("ChasseurDeTetes retiree de la main : " + !j1.getMain().contains(cdt));
     }
-
     private static void testerStratege(Jeu jeu) {
         Joueur j1 = jeu.getJoueurActuel();
-        TuileBorne borne = jeu.getBornes().iterator().next();
+        TuileBorne source = null;
+        for (TuileBorne b : jeu.getBornes()) {
+            if (!b.estControlee() && b.getCartes(j1).isEmpty()) {
+                source = b;
+                break;
+            }
+        }
+        CarteClan c = new CarteClan(4, Couleur.BLEU);
+        source.ajouterCarte(j1, c);
+        Stratege s = new Stratege();
+        j1.getMain().add(s);
+        j1.poseCarte(new Coup(s, source, j1));
 
-        CarteClan clan = new CarteClan(5, Couleur.VERT);
-        j1.getMain().add(clan);
-        j1.poseCarte(new Coup(clan, borne, j1));
-
-        System.out.println("Main avant Stratege : " + j1.getMain());
-
-        Stratege stratege = new Stratege();
-        j1.getMain().add(stratege);
-        j1.poseCarte(new Coup(stratege, borne, j1));
-
-        System.out.println("Main apres Stratege : " + j1.getMain());
-
-        boolean cartesRecuperees = borne.getCartes(j1).isEmpty() && j1.getMain().contains(clan);
-        System.out.println("Stratege cartes recuperees : " + cartesRecuperees);
+        boolean deplacee = false;
+        for (TuileBorne b : jeu.getBornes()) {
+            if (b != source && b.getCartes(j1).contains(c)) {
+                deplacee = true;
+                break;
+            }
+        }
+        System.out.println("Stratege retire de source : " + !source.getCartes(j1).contains(c));
+        System.out.println("Stratege deplace vers autre borne : " + deplacee);
     }
 }
